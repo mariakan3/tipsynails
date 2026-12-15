@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nicole's Tipsynails | Christmas Offers & Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF7FA;
+      --surface: #FFFFFF;
+      --primary: #7A1426;      /* Deep holiday burgundy from her feed */
+      --accent: #E86A92;       /* Signature pink */
+      --accent-light: #FCE8F0;
+      --text: #222222;
+      --muted: #666666;
+      --border: #F3D5E1;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4E6EC;
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 20px 50px rgba(122, 20, 38, 0.1);
+      padding-bottom: 90px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .preview-strip {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .top-banner {
+      background-color: var(--primary);
+      color: #FFF7FA;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .top-banner span {
+      color: #FFB8D0;
+      font-weight: 700;
+    }
+
+    header {
+      padding: 16px 16px 22px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background-color: var(--accent-light);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-light);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 auto 18px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      padding: 22px 16px 8px;
+      width: 100%;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .bonus-pill {
+      background: linear-gradient(90deg, var(--accent-light), #FFF);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      width: 100%;
+    }
+
+    .card.featured {
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(180deg, #FFF9FC 0%, #FFFFFF 100%);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .old-price {
+      font-size: 0.76rem;
+      color: #999;
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .new-price {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .card-body {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      gap: 8px;
+    }
+
+    .duration {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .select-btn {
+      background-color: var(--accent-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .select-btn:hover {
+      background-color: var(--primary);
+      color: #FFF;
+    }
+
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--primary);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFF;
+    }
+
+    .info-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 0.84rem;
+      width: 100%;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row strong {
+      text-align: right;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-shell">
+    <div class="preview-strip">
+      PREVIEW SAMPLE • @NICOLES.TIPSYNAILS
+    </div>
+
+    <div class="top-banner" id="top-banner">
+      🎄 Christmas Offers <span>-25% OFF</span> • FREE French or Nail Art Design!
+    </div>
+
+    <header>
+      <div class="header-top-row">
+        <div class="badge">CY • ATHENS</div>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-el" onclick="setLanguage('el')">GR</button>
+        </div>
+      </div>
+
+      <h1>Nicole's Tipsynails</h1>
+      <div class="tagline">Cute nails, killer prices 💅✨</div>
+      <p class="subtitle" data-i18n="subtitle">Every girl deserves pretty nails this Christmas, without breaking the bank.</p>
+      
+      <div class="quick-actions">
+        <a href="#booking" class="btn btn-primary" data-i18n="bookBtn">Book Appointment</a>
+        <a href="https://instagram.com/nicoles.tipsynails" target="_blank" class="btn btn-outline" data-i18n="igBtn">📸 Instagram</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="packsTitle">Christmas Offers 25% OFF</h2>
+      <p class="section-desc" data-i18n="packsDesc">Pick your service and lock in your holiday slot in seconds.</p>
+
+      <div class="bonus-pill" data-i18n="bonusPill">
+        🎁 Included with every booking: FREE French or Nail Art Design!
+      </div>
+
+      <div class="card featured">
+        <span class="card-tag">MOST POPULAR</span>
+        <div class="card-header">
+          <div class="card-title" data-i18n="card1Title">Manicure with Tips & Gel</div>
+          <div class="price-box">
+            <span class="old-price">23€</span>
+            <span class="new-price">17€</span>
+          </div>
+        </div>
+        <p class="card-body" data-i18n="card1Body">Full nail extension with tips & gel overlay, shaping, and your choice of holiday color + free nail art.</p>
+        <div class="card-footer">
+          <span class="duration" data-i18n="freeArt">✨ + FREE French / Nail Art</span>
+          <button class="select-btn" data-i18n="selectBtn" onclick="selectService('Manicure with Tips & Gel (17€)')">Select →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="card2Title">Manicure with Gel on Natural Nail</div>
+          <div class="price-box">
+            <span class="old-price">20€</span>
+            <span class="new-price">15€</span>
+          </div>
+        </div>
+        <p class="card-body" data-i18n="card2Body">Strengthening gel manicure on natural nails for long-lasting shine throughout the festive season.</p>
+        <div class="card-footer">
+          <span class="duration" data-i18n="freeArt">✨ + FREE French / Nail Art</span>
+          <button class="select-btn" data-i18n="selectBtn" onclick="selectService('Manicure with Gel on Natural Nail (15€)')">Select →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="card3Title">Pedicure</div>
+          <div class="price-box">
+            <span class="old-price">14€</span>
+            <span class="new-price">10€</span>
+          </div>
+        </div>
+        <p class="card-body" data-i18n="card3Body">Complete foot & nail care with festive polish finish at a killer holiday price.</p>
+        <div class="card-footer">
+          <span class="duration" data-i18n="card3Dur">💅 Holiday Special</span>
+          <button class="select-btn" data-i18n="selectBtn" onclick="selectService('Pedicure (10€)')">Select →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <h2 class="section-title" data-i18n="bookingTitle">Book Your Slot</h2>
+      <p class="section-desc" data-i18n="bookingDesc">Fill in your details and send your appointment request in 1 click.</p>
+
+      <div class="booking-box">
+        <form onsubmit="sendBooking(event)">
+          <div class="form-group">
+            <label for="service" data-i18n="labelService">Select Service</label>
+            <select id="service" required>
+              <option value="Manicure with Tips & Gel (17€)">Manicure with Tips & Gel — 17€</option>
+              <option value="Manicure with Gel on Natural Nail (15€)">Manicure with Gel on Natural Nail — 15€</option>
+              <option value="Pedicure (10€)">Pedicure — 10€</option>
+              <option value="Mani + Pedi Combo (25€)">Mani + Pedi Holiday Combo — 25€</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="name" data-i18n="labelName">Your Name</label>
+            <input type="text" id="name" placeholder="e.g. Maria K." required />
+          </div>
+
+          <div class="form-group">
+            <label for="date" data-i18n="labelDate">Preferred Day & Time</label>
+            <input type="text" id="date" placeholder="e.g. Thursday after 17:00" required />
+          </div>
+
+          <div class="form-group">
+            <label for="notes" data-i18n="labelNotes">Design Note (Optional)</label>
+            <input type="text" id="notes" placeholder="e.g. Red French tips / Chrome" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 6px;" data-i18n="submitBtn">
+            Send Booking Request ✨
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="infoTitle">Studio Info</h2>
+      <div class="info-grid">
+        <div class="info-row">
+          <span data-i18n="labelLoc">Location</span>
+          <strong>Athens (Your Area Here)</strong>
+        </div>
+        <div class="info-row">
+          <span data-i18n="labelHours">Hours</span>
+          <strong data-i18n="hoursVal">By Appointment</strong>
+        </div>
+        <div class="info-row">
+          <span>Instagram</span>
+          <strong>@nicoles.tipsynails</strong>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Nicole's Tipsynails © 2026 • Custom Bio Page Preview
+    </footer>
+
+    <div class="sticky-bar">
+      <a href="#booking" class="btn btn-primary" data-i18n="stickyBook">Book Now 💅</a>
+      <a href="https://instagram.com/nicoles.tipsynails" target="_blank" class="btn btn-outline">DM on IG</a>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+
+    const translations = {
+      en: {
+        banner: '🎄 Christmas Offers <span>-25% OFF</span> • FREE French or Nail Art Design!',
+        subtitle: 'Every girl deserves pretty nails this Christmas, without breaking the bank.',
+        bookBtn: 'Book Appointment',
+        igBtn: '📸 Instagram',
+        packsTitle: 'Christmas Offers 25% OFF',
+        packsDesc: 'Pick your service and lock in your holiday slot in seconds.',
+        bonusPill: '🎁 Included with every booking: FREE French or Nail Art Design!',
+        card1Title: 'Manicure with Tips & Gel',
+        card1Body: 'Full nail extension with tips & gel overlay, shaping, and your choice of holiday color + free nail art.',
+        card2Title: 'Manicure with Gel on Natural Nail',
+        card2Body: 'Strengthening gel manicure on natural nails for long-lasting shine throughout the festive season.',
+        card3Title: 'Pedicure',
+        card3Body: 'Complete foot & nail care with festive polish finish at a killer holiday price.',
+        card3Dur: '💅 Holiday Special',
+        freeArt: '✨ + FREE French / Nail Art',
+        selectBtn: 'Select →',
+        bookingTitle: 'Book Your Slot',
+        bookingDesc: 'Fill in your details and send your appointment request in 1 click.',
+        labelService: 'Select Service',
+        labelName: 'Your Name',
+        namePlaceholder: 'e.g. Maria K.',
+        labelDate: 'Preferred Day & Time',
+        datePlaceholder: 'e.g. Thursday after 17:00',
+        labelNotes: 'Design Note (Optional)',
+        notesPlaceholder: 'e.g. Red French tips / Chrome',
+        submitBtn: 'Send Booking Request ✨',
+        infoTitle: 'Studio Info',
+        labelLoc: 'Location',
+        labelHours: 'Hours',
+        hoursVal: 'By Appointment',
+        stickyBook: 'Book Now 💅'
+      },
+      el: {
+        banner: '🎄 Χριστουγεννιάτικες Προσφορές <span>-25%</span> • ΔΩΡΕΑΝ Γαλλικό ή Nail Art!',
+        subtitle: 'Όμορφα νύχια για τις γιορτές, σε απίστευτες τιμές.',
+        bookBtn: 'Κλείσε Ραντεβού',
+        igBtn: '📸 Instagram',
+        packsTitle: 'Χριστουγεννιάτικες Προσφορές',
+        packsDesc: 'Επίλεξε υπηρεσία και κλείσε το ραντεβού σου σε λίγα δευτερόλεπτα.',
+        bonusPill: '🎁 Δώρο σε κάθε ραντεβού: ΔΩΡΕΑΝ Γαλλικό ή Nail Art Design!',
+        card1Title: 'Μανικιούρ με Tips & Gel',
+        card1Body: 'Επιμήκυνση νυχιών με tips & gel, σχήμα, εορταστικό χρώμα της επιλογής σου + δωρεάν σχέδιο.',
+        card2Title: 'Μανικιούρ με Gel σε Φυσικό Νύχι',
+        card2Body: 'Ενισχυμένο μανικιούρ με gel σε φυσικό νύχι για διάρκεια και λάμψη όλες τις γιορτές.',
+        card3Title: 'Πεντικιούρ',
+        card3Body: 'Ολοκληρωμένη περιποίηση άκρων με γιορτινό χρώμα σε super προσφορά.',
+        card3Dur: '💅 Εορταστική Προσφορά',
+        freeArt: '✨ + ΔΩΡΕΑΝ Γαλλικό / Nail Art',
+        selectBtn: 'Επιλογή →',
+        bookingTitle: 'Κράτηση Ραντεβού',
+        bookingDesc: 'Συμπλήρωσε τα στοιχεία σου και στείλε το αίτημα με 1 κλικ.',
+        labelService: 'Επιλογή Υπηρεσίας',
+        labelName: 'Το Όνομά σου',
+        namePlaceholder: 'π.χ. Μαρία Κ.',
+        labelDate: 'Επιθυμητή Ημέρα & Ώρα',
+        datePlaceholder: 'π.χ. Πέμπτη μετά τις 17:00',
+        labelNotes: 'Σχέδιο / Χρώμα (Προαιρετικό)',
+        notesPlaceholder: 'π.χ. Κόκκινο γαλλικό / Chrome',
+        submitBtn: 'Αποστολή Αιτήματος ✨',
+        infoTitle: 'Πληροφορίες',
+        labelLoc: 'Περιοχή',
+        labelHours: 'Ωράριο',
+        hoursVal: 'Κατόπιν ραντεβού',
+        stickyBook: 'Κλείσε Τώρα 💅'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-el').classList.toggle('active', lang === 'el');
+
+      const t = translations[lang];
+      document.getElementById('top-banner').innerHTML = t.banner;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.getElementById('name').placeholder = t.namePlaceholder;
+      document.getElementById('date').placeholder = t.datePlaceholder;
+      document.getElementById('notes').placeholder = t.notesPlaceholder;
+    }
+
+    function selectService(serviceName) {
+      const select = document.getElementById('service');
+      select.value = serviceName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendBooking(e) {
+      e.preventDefault();
+      const service = document.getElementById('service').value;
+      const name = document.getElementById('name').value;
+      const date = document.getElementById('date').value;
+      const notes = document.getElementById('notes').value;
+
+      const msg = currentLang === 'en'
+        ? `Hi Nicole! I'd like to book an appointment:\n• Service: ${service}\n• Name: ${name}\n• Preferred time: ${date}${notes ? '\n• Design: ' + notes : ''}`
+        : `Καλησπέρα Nicole! Θα ήθελα να κλείσω ραντεβού:\n• Υπηρεσία: ${service}\n• Όνομα: ${name}\n• Ημέρα/Ώρα: ${date}${notes ? '\n• Σχέδιο: ' + notes : ''}`;
+
+      alert(
+        (currentLang === 'en'
+          ? 'Preview Mode: In the live version, this opens your WhatsApp or Instagram DM with the pre-filled booking:\n\n'
+          : 'Λειτουργία Δείγματος: Στην τελική έκδοση ανοίγει κατευθείαν το WhatsApp ή το Instagram DM σας με έτοιμο το μήνυμα:\n\n') + msg
+      );
+    }
+  </script>
+</body>
+</html>
